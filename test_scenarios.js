@@ -47,6 +47,13 @@ assert.strictEqual(ctx.partnerConfig('prism').name, 'Prism');
 assert.strictEqual(ctx.partnerConfig('prism').logo, 'prism_logo_white.png');
 assert.strictEqual(ctx.partnerConfig('theticketingco').quoteLabel, 'How much funding do you need?');
 assert.strictEqual(ctx.partnerConfig('wrstbnd').name, 'WRSTBND');
+// ID&C: "How much is your ID&C quote?", navy logo shown as is (CSS: filter none), Open Sans.
+assert.strictEqual(ctx.partnerConfig('idc').name, 'ID&C');
+assert.strictEqual(ctx.partnerConfig('idc').logo, 'idc_logo_navy.svg');
+assert.ok(fs.existsSync(__dirname + '/assets/idc_logo_navy.svg'), 'idc logo');
+assert.match(ctx.partnerConfig('idc').fonts, /Open\+Sans/);
+assert.match(fs.readFileSync(__dirname + '/assets/scriptform.js', 'utf8'), /data-theme="idc"\]\) \.partner-logo \{\s*filter: none;/);
+assert.ok(fs.readFileSync(__dirname + '/idc/index.html', 'utf8').includes('data-theme="idc"'), 'idc page');
 for (const t of ['venue-pilot', null, 'constructor']) assert.strictEqual(ctx.partnerConfig(t), null, String(t));
 console.log('ok: partner config');
 
