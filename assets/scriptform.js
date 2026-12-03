@@ -61,6 +61,8 @@ function partnerConfig(theme) {
         // Not a vendor with a quote, and no ticketing-company question (it lists their competitors).
         theticketingco: { name: 'The Ticketing Co.', logo: 'theticketingco_logo_white.svg', logoAlt: 'The Ticketing Co. logo',
             quoteLabel: 'How much funding do you need?', cta: 'Apply for funding →' },
+        idc: { name: 'ID&C', logo: 'idc_logo_navy.svg', logoAlt: 'ID&C logo',
+            fonts: 'family=Open+Sans:wght@400;600;700' },
         wrstbnd: { name: 'WRSTBND', logo: 'wrstbnd_logo_white.svg', logoAlt: 'WRSTBND logo',
             fonts: 'family=Work+Sans:wght@400;500;600' },
     };
@@ -990,6 +992,81 @@ input[type=range]::-moz-range-thumb {
     outline: none;
     border-color: var(--wb-magenta);
     box-shadow: 0 0 0 3px rgba(215, 51, 154, 0.15);
+}
+
+/* ID&C: navy #040C2C, blue #0073E6 buttons, Open Sans, 6px corners */
+:host([data-theme="idc"]) {
+    --idc-navy: #040C2C;
+    --idc-blue: #0073E6;
+    --idc-track: #E2E4EC;
+    font-family: 'Open Sans', sans-serif;
+    color: var(--idc-navy);
+}
+
+/* Navy source logo: shown as is, not inverted like the white ones */
+:host([data-theme="idc"]) .partner-logo {
+    filter: none;
+    width: 110px;
+}
+
+/* Same navy as soundcheckcapital.com/idc, which embeds this page */
+:host([data-theme="idc"][data-appearance="single-page"]) {
+    background: #040C2C;
+}
+
+:host([data-theme="idc"]) #advanceForm,
+:host([data-theme="idc"]) .email-input,
+:host([data-theme="idc"]) .apply-btn {
+    border-radius: 6px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+:host([data-theme="idc"]) .questions {
+    color: #4A5068;
+}
+
+:host([data-theme="idc"]) .amount {
+    color: var(--idc-navy);
+}
+
+:host([data-theme="idc"]) input[type=range] {
+    background: transparent;
+}
+
+:host([data-theme="idc"]) input[type=range]::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--idc-blue) var(--progress), var(--idc-track) var(--progress));
+}
+
+:host([data-theme="idc"]) input[type=range]::-webkit-slider-thumb {
+    background: var(--idc-blue);
+}
+
+:host([data-theme="idc"]) input[type=range]::-moz-range-thumb {
+    background: var(--idc-blue);
+}
+
+:host([data-theme="idc"]) input[type=range]::-moz-range-progress {
+    background: var(--idc-blue);
+}
+
+:host([data-theme="idc"]) input[type=range]::-moz-range-track {
+    background: var(--idc-track);
+}
+
+:host([data-theme="idc"]) .email-input:focus {
+    outline: none;
+    border-color: var(--idc-blue);
+    box-shadow: 0 0 0 3px rgba(0, 115, 230, 0.15);
+}
+
+:host([data-theme="idc"]) .apply-btn {
+    background: var(--idc-blue);
+    font-weight: 700;
+}
+
+:host([data-theme="idc"]) .apply-btn:hover,
+:host([data-theme="idc"]) .apply-btn:active {
+    background: #005BB8;
 }
             </style>
             <form id="advanceForm">
